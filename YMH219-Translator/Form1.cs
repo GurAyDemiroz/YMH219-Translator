@@ -4,6 +4,7 @@ public partial class Form1 : Form
 {
     List<Dil> diller = new List<Dil>();
     CeviriServisi servis = new CeviriServisi();
+    List<CeviriKaydi> gecmis = new List<CeviriKaydi>();
 
     public Form1()
     {
@@ -29,6 +30,13 @@ public partial class Form1 : Form
         }
         cmbKaynak.SelectedIndex = 0;
         cmbHedef.SelectedIndex = 1;
+
+        // Sütunları listenin genişliğine göre böl, ekran ölçeği farklı olunca yana taşmasın
+        int genislik = lvGecmis.ClientSize.Width - SystemInformation.VerticalScrollBarWidth;
+        colSaat.Width = genislik * 11 / 100;
+        colDiller.Width = genislik * 11 / 100;
+        colMetin.Width = genislik * 39 / 100;
+        colCeviri.Width = genislik * 39 / 100;
     }
 
     private void btnDegistir_Click(object sender, EventArgs e)
@@ -78,11 +86,14 @@ public partial class Form1 : Form
         lblDurum.Text = "Çevriliyor...";
         txtSonuc.Text = "";
 
+        // İstek sürerken kutu değiştirilirse geçmişe yanlış metin yazılmasın
+        string metin = txtKaynak.Text;
         try
         {
-            string ceviri = await servis.CevirAsync(txtKaynak.Text, kaynak.Kod, hedef.Kod);
+            string ceviri = await servis.CevirAsync(metin, kaynak.Kod, hedef.Kod);
             txtSonuc.Text = ceviri;
             lblDurum.Text = "Çevrildi: " + kaynak.Ad + " → " + hedef.Ad;
+            GecmiseEkle(new CeviriKaydi(DateTime.Now, kaynak, hedef, metin, ceviri));
         }
         catch (CeviriHatasi ex)
         {
@@ -108,5 +119,84 @@ public partial class Form1 : Form
         }
         Clipboard.SetText(txtSonuc.Text);
         lblDurum.Text = "Çeviri panoya kopyalandı";
+    }
+
+    private void GecmiseEkle(CeviriKaydi kayit)
+    {
+        gecmis.Add(kayit);
+
+        // Listede tek satırda görünsün
+        ListViewItem satir = new ListViewItem(kayit.Zaman.ToString("HH:mm:ss"));
+        satir.SubItems.Add(kayit.Kaynak.Kod + " → " + kayit.Hedef.Kod);
+        satir.SubItems.Add(kayit.Metin.Replace(Environment.NewLine, " "));
+        satir.SubItems.Add(kayit.Ceviri.Replace(Environment.NewLine, " "));
+        satir.Tag = kayit;
+
+        // En yeni çeviri en üstte
+        lvGecmis.Items.Insert(0, satir);
+    }
+
+    private void lvGecmis_ItemActivate(object sender, EventArgs e)
+    {
+        if (lvGecmis.SelectedItems.Count == 0)
+        {
+            return;
+        }
+        CeviriKaydi kayit = (CeviriKaydi)lvGecmis.SelectedItems[0].Tag!;
+
+        cmbKaynak.SelectedItem = kayit.Kaynak;
+        cmbHedef.SelectedItem = kayit.Hedef;
+        txtKaynak.Text = kayit.Metin;
+        txtSonuc.Text = kayit.Ceviri;
+        lblDurum.Text = kayit.Zaman.ToString("HH:mm:ss") + " çevirisi geri yüklendi";
+    }
+
+    private void btnGecmisKaydet_Click(object sender, EventArgs e)
+    {
+        if (gecmis.Count == 0)
+        {
+            MessageBox.Show("Kaydedilecek çeviri yok.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        SaveFileDialog dialog = new SaveFileDialog();
+        dialog.Filter = "Metin dosyası (*.txt)|*.txt";
+        dialog.FileName = "ceviri-gecmisi-" + DateTime.Now.ToString("yyyyMMdd-HHmm") + ".txt";
+        if (dialog.ShowDialog() != DialogResult.OK)
+        {
+            return;
+        }
+
+        string icerik = "";
+        foreach (CeviriKaydi kayit in gecmis)
+        {
+            icerik += kayit.DosyaMetni() + Environment.NewLine;
+        }
+
+        try
+        {
+            File.WriteAllText(dialog.FileName, icerik);
+            lblDurum.Text = gecmis.Count + " çeviri kaydedildi: " + Path.GetFileName(dialog.FileName);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Dosya kaydedilemedi: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void btnGecmisTemizle_Click(object sender, EventArgs e)
+    {
+        if (gecmis.Count == 0)
+        {
+            return;
+        }
+        DialogResult cevap = MessageBox.Show(gecmis.Count + " çeviri listeden silinsin mi?", "Geçmişi temizle",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+        if (cevap == DialogResult.Yes)
+        {
+            gecmis.Clear();
+            lvGecmis.Items.Clear();
+            lblDurum.Text = "Geçmiş temizlendi";
+        }
     }
 }

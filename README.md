@@ -45,6 +45,9 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
   - MyMemory isteği reddederse (HTTP kodu yine 200 geliyor, hata `responseStatus` alanında) servisin açıklaması
   - günlük ücretsiz kota bittiyse (`quotaFinished`) ayrı mesaj
 - İstek atmadan önce kontrol: boş metin, kaynak ve hedef dilin aynı olması, 500 karakterden uzun metin
+- Çeviri geçmişi (`CeviriKaydi` sınıfı): başarılı her çeviri saat, diller, metin ve çeviriyle listeye eklenir, en yenisi en üstte
+- Geçmişteki bir satıra çift tıklayınca (ya da seçip Enter'a basınca) diller ve metinler forma geri gelir
+- "TXT olarak kaydet" geçmişi tarih ve dillerle birlikte bir metin dosyasına yazar; "Geçmişi temizle" onay sorup listeyi boşaltır
 
 ## Öğrenci
 
