@@ -26,10 +26,19 @@ API olarak MyMemory seçildi: ücretsiz, kayıt ve API anahtarı gerektirmiyor. 
 
 Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 
-- [ ] Kaynak ve hedef dil seçilip metin girilebilecek
-- [ ] API'ye asenkron istek atılacak, çeviri arayüzde görünecek; istek sürerken arayüz donmayacak
+- [x] Kaynak ve hedef dil seçilip metin girilebilecek
+- [x] API'ye asenkron istek atılacak, çeviri arayüzde görünecek; istek sürerken arayüz donmayacak
 - [ ] Ağ ya da servis hatasında anlaşılır bir mesaj gösterilecek, uygulama kapanmayacak
-- [ ] Çeviri işlemi ayrı bir servis sınıfında (`CeviriServisi`) olacak
+- [x] Çeviri işlemi ayrı bir servis sınıfında (`CeviriServisi`) olacak
+
+Şu an çalışanlar:
+
+- 9 dil arasında çeviri (Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Rusça, Arapça, Japonca)
+- `↔` düğmesi kaynak ve hedef dili yer değiştirir; çeviri yapılmışsa çeviriyi kaynak kutusuna alır
+- Karakter sayacı (MyMemory tek istekte en çok 500 karakter kabul ediyor)
+- `CeviriServisi.CevirAsync` MyMemory'ye `HttpClient` ile GET isteği atar, gelen JSON'u `System.Text.Json` ile `MyMemoryCevap` sınıfına çevirir
+- İstek sürerken Çevir düğmesi kapanır, alt çubukta "Çevriliyor..." yazar
+- Kopyala düğmesi çeviriyi panoya alır
 
 ## Öğrenci
 

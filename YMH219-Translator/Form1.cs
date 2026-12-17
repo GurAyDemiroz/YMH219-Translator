@@ -3,6 +3,7 @@ namespace YMH219_Translator;
 public partial class Form1 : Form
 {
     List<Dil> diller = new List<Dil>();
+    CeviriServisi servis = new CeviriServisi();
 
     public Form1()
     {
@@ -47,5 +48,32 @@ public partial class Form1 : Form
     private void txtKaynak_TextChanged(object sender, EventArgs e)
     {
         lblKarakter.Text = txtKaynak.TextLength + " / " + txtKaynak.MaxLength;
+    }
+
+    private async void btnCevir_Click(object sender, EventArgs e)
+    {
+        Dil kaynak = (Dil)cmbKaynak.SelectedItem!;
+        Dil hedef = (Dil)cmbHedef.SelectedItem!;
+
+        // İstek sürerken tekrar basılmasın
+        btnCevir.Enabled = false;
+        lblDurum.Text = "Çevriliyor...";
+        txtSonuc.Text = "";
+
+        string ceviri = await servis.CevirAsync(txtKaynak.Text, kaynak.Kod, hedef.Kod);
+        txtSonuc.Text = ceviri;
+
+        lblDurum.Text = "Çevrildi: " + kaynak.Ad + " → " + hedef.Ad;
+        btnCevir.Enabled = true;
+    }
+
+    private void btnKopyala_Click(object sender, EventArgs e)
+    {
+        if (txtSonuc.Text == "")
+        {
+            return;
+        }
+        Clipboard.SetText(txtSonuc.Text);
+        lblDurum.Text = "Çeviri panoya kopyalandı";
     }
 }

@@ -133,6 +133,7 @@ partial class Form1
         btnCevir.TabIndex = 4;
         btnCevir.Text = "Çevir";
         btnCevir.UseVisualStyleBackColor = true;
+        btnCevir.Click += btnCevir_Click;
         //
         // btnKopyala
         //
@@ -142,6 +143,7 @@ partial class Form1
         btnKopyala.TabIndex = 5;
         btnKopyala.Text = "Kopyala";
         btnKopyala.UseVisualStyleBackColor = true;
+        btnKopyala.Click += btnKopyala_Click;
         //
         // statusStrip1
         //
