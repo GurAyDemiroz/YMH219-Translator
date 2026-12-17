@@ -28,11 +28,175 @@ partial class Form1
     /// </summary>
     private void InitializeComponent()
     {
-        components = new System.ComponentModel.Container();
+        lblKaynak = new Label();
+        cmbKaynak = new ComboBox();
+        btnDegistir = new Button();
+        lblHedef = new Label();
+        cmbHedef = new ComboBox();
+        txtKaynak = new TextBox();
+        txtSonuc = new TextBox();
+        lblKarakter = new Label();
+        btnCevir = new Button();
+        btnKopyala = new Button();
+        statusStrip1 = new StatusStrip();
+        lblDurum = new ToolStripStatusLabel();
+        statusStrip1.SuspendLayout();
+        SuspendLayout();
+        //
+        // lblKaynak
+        //
+        lblKaynak.AutoSize = true;
+        lblKaynak.Location = new Point(12, 16);
+        lblKaynak.Name = "lblKaynak";
+        lblKaynak.Size = new Size(82, 20);
+        lblKaynak.TabIndex = 7;
+        lblKaynak.Text = "Kaynak dil:";
+        //
+        // cmbKaynak
+        //
+        cmbKaynak.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbKaynak.FormattingEnabled = true;
+        cmbKaynak.Location = new Point(100, 12);
+        cmbKaynak.Name = "cmbKaynak";
+        cmbKaynak.Size = new Size(292, 28);
+        cmbKaynak.TabIndex = 0;
+        //
+        // btnDegistir
+        //
+        btnDegistir.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+        btnDegistir.Location = new Point(398, 11);
+        btnDegistir.Name = "btnDegistir";
+        btnDegistir.Size = new Size(36, 30);
+        btnDegistir.TabIndex = 1;
+        btnDegistir.Text = "↔";
+        btnDegistir.UseVisualStyleBackColor = true;
+        //
+        // lblHedef
+        //
+        lblHedef.AutoSize = true;
+        lblHedef.Location = new Point(440, 16);
+        lblHedef.Name = "lblHedef";
+        lblHedef.Size = new Size(76, 20);
+        lblHedef.TabIndex = 8;
+        lblHedef.Text = "Hedef dil:";
+        //
+        // cmbHedef
+        //
+        cmbHedef.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbHedef.FormattingEnabled = true;
+        cmbHedef.Location = new Point(528, 12);
+        cmbHedef.Name = "cmbHedef";
+        cmbHedef.Size = new Size(292, 28);
+        cmbHedef.TabIndex = 2;
+        //
+        // txtKaynak
+        //
+        txtKaynak.Font = new Font("Segoe UI", 10F);
+        txtKaynak.Location = new Point(12, 50);
+        txtKaynak.MaxLength = 500;
+        txtKaynak.Multiline = true;
+        txtKaynak.Name = "txtKaynak";
+        txtKaynak.PlaceholderText = "Çevrilecek metni yazın...";
+        txtKaynak.ScrollBars = ScrollBars.Vertical;
+        txtKaynak.Size = new Size(380, 200);
+        txtKaynak.TabIndex = 3;
+        //
+        // txtSonuc
+        //
+        txtSonuc.BackColor = Color.White;
+        txtSonuc.Font = new Font("Segoe UI", 10F);
+        txtSonuc.Location = new Point(440, 50);
+        txtSonuc.Multiline = true;
+        txtSonuc.Name = "txtSonuc";
+        txtSonuc.ReadOnly = true;
+        txtSonuc.ScrollBars = ScrollBars.Vertical;
+        txtSonuc.Size = new Size(380, 200);
+        txtSonuc.TabIndex = 6;
+        //
+        // lblKarakter
+        //
+        lblKarakter.AutoSize = true;
+        lblKarakter.ForeColor = Color.DimGray;
+        lblKarakter.Location = new Point(12, 263);
+        lblKarakter.Name = "lblKarakter";
+        lblKarakter.Size = new Size(55, 20);
+        lblKarakter.TabIndex = 9;
+        lblKarakter.Text = "0 / 500";
+        //
+        // btnCevir
+        //
+        btnCevir.Location = new Point(292, 256);
+        btnCevir.Name = "btnCevir";
+        btnCevir.Size = new Size(100, 34);
+        btnCevir.TabIndex = 4;
+        btnCevir.Text = "Çevir";
+        btnCevir.UseVisualStyleBackColor = true;
+        //
+        // btnKopyala
+        //
+        btnKopyala.Location = new Point(720, 256);
+        btnKopyala.Name = "btnKopyala";
+        btnKopyala.Size = new Size(100, 34);
+        btnKopyala.TabIndex = 5;
+        btnKopyala.Text = "Kopyala";
+        btnKopyala.UseVisualStyleBackColor = true;
+        //
+        // statusStrip1
+        //
+        statusStrip1.ImageScalingSize = new Size(20, 20);
+        statusStrip1.Items.AddRange(new ToolStripItem[] { lblDurum });
+        statusStrip1.Location = new Point(0, 302);
+        statusStrip1.Name = "statusStrip1";
+        statusStrip1.Size = new Size(832, 26);
+        statusStrip1.SizingGrip = false;
+        statusStrip1.TabIndex = 10;
+        statusStrip1.Text = "statusStrip1";
+        //
+        // lblDurum
+        //
+        lblDurum.Name = "lblDurum";
+        lblDurum.Size = new Size(46, 20);
+        lblDurum.Text = "Hazır";
+        //
+        // Form1
+        //
+        AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(800, 450);
-        Text = "Form1";
+        ClientSize = new Size(832, 328);
+        Controls.Add(statusStrip1);
+        Controls.Add(btnKopyala);
+        Controls.Add(btnCevir);
+        Controls.Add(lblKarakter);
+        Controls.Add(txtSonuc);
+        Controls.Add(txtKaynak);
+        Controls.Add(cmbHedef);
+        Controls.Add(lblHedef);
+        Controls.Add(btnDegistir);
+        Controls.Add(cmbKaynak);
+        Controls.Add(lblKaynak);
+        FormBorderStyle = FormBorderStyle.FixedSingle;
+        MaximizeBox = false;
+        Name = "Form1";
+        StartPosition = FormStartPosition.CenterScreen;
+        Text = "YMH219 Translator";
+        statusStrip1.ResumeLayout(false);
+        statusStrip1.PerformLayout();
+        ResumeLayout(false);
+        PerformLayout();
     }
 
     #endregion
+
+    private Label lblKaynak;
+    private ComboBox cmbKaynak;
+    private Button btnDegistir;
+    private Label lblHedef;
+    private ComboBox cmbHedef;
+    private TextBox txtKaynak;
+    private TextBox txtSonuc;
+    private Label lblKarakter;
+    private Button btnCevir;
+    private Button btnKopyala;
+    private StatusStrip statusStrip1;
+    private ToolStripStatusLabel lblDurum;
 }
