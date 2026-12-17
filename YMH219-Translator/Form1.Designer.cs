@@ -70,6 +70,7 @@ partial class Form1
         btnDegistir.TabIndex = 1;
         btnDegistir.Text = "↔";
         btnDegistir.UseVisualStyleBackColor = true;
+        btnDegistir.Click += btnDegistir_Click;
         //
         // lblHedef
         //
@@ -100,6 +101,7 @@ partial class Form1
         txtKaynak.ScrollBars = ScrollBars.Vertical;
         txtKaynak.Size = new Size(380, 200);
         txtKaynak.TabIndex = 3;
+        txtKaynak.TextChanged += txtKaynak_TextChanged;
         //
         // txtSonuc
         //
@@ -179,6 +181,7 @@ partial class Form1
         Name = "Form1";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "YMH219 Translator";
+        Load += Form1_Load;
         statusStrip1.ResumeLayout(false);
         statusStrip1.PerformLayout();
         ResumeLayout(false);
