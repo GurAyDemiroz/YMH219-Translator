@@ -28,7 +28,7 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 
 - [x] Kaynak ve hedef dil seçilip metin girilebilecek
 - [x] API'ye asenkron istek atılacak, çeviri arayüzde görünecek; istek sürerken arayüz donmayacak
-- [ ] Ağ ya da servis hatasında anlaşılır bir mesaj gösterilecek, uygulama kapanmayacak
+- [x] Ağ ya da servis hatasında anlaşılır bir mesaj gösterilecek, uygulama kapanmayacak
 - [x] Çeviri işlemi ayrı bir servis sınıfında (`CeviriServisi`) olacak
 
 Şu an çalışanlar:
@@ -39,6 +39,12 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 - `CeviriServisi.CevirAsync` MyMemory'ye `HttpClient` ile GET isteği atar, gelen JSON'u `System.Text.Json` ile `MyMemoryCevap` sınıfına çevirir
 - İstek sürerken Çevir düğmesi kapanır, alt çubukta "Çevriliyor..." yazar
 - Kopyala düğmesi çeviriyi panoya alır
+- Hatalar `CeviriHatasi` sınıfıyla forma taşınır ve mesaj kutusunda gösterilir, uygulama kapanmaz:
+  - internet yoksa: "Çeviri servisine bağlanılamadı. İnternet bağlantınızı kontrol edin."
+  - servis 15 saniyede cevap vermezse zaman aşımı mesajı
+  - MyMemory isteği reddederse (HTTP kodu yine 200 geliyor, hata `responseStatus` alanında) servisin açıklaması
+  - günlük ücretsiz kota bittiyse (`quotaFinished`) ayrı mesaj
+- İstek atmadan önce kontrol: boş metin, kaynak ve hedef dilin aynı olması, 500 karakterden uzun metin
 
 ## Öğrenci
 

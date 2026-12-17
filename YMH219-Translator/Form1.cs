@@ -55,16 +55,49 @@ public partial class Form1 : Form
         Dil kaynak = (Dil)cmbKaynak.SelectedItem!;
         Dil hedef = (Dil)cmbHedef.SelectedItem!;
 
+        if (txtKaynak.Text.Trim() == "")
+        {
+            MessageBox.Show("Çevrilecek bir metin yazın.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+        if (kaynak.Kod == hedef.Kod)
+        {
+            MessageBox.Show("Kaynak ve hedef dil aynı olamaz.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+        // ↔ düğmesi uzun bir çeviriyi kaynağa taşıyabiliyor, MaxLength koddan atanan metni sınırlamıyor
+        if (txtKaynak.TextLength > txtKaynak.MaxLength)
+        {
+            MessageBox.Show("Metin en fazla " + txtKaynak.MaxLength + " karakter olabilir (şu an " + txtKaynak.TextLength + ").",
+                "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
         // İstek sürerken tekrar basılmasın
         btnCevir.Enabled = false;
         lblDurum.Text = "Çevriliyor...";
         txtSonuc.Text = "";
 
-        string ceviri = await servis.CevirAsync(txtKaynak.Text, kaynak.Kod, hedef.Kod);
-        txtSonuc.Text = ceviri;
-
-        lblDurum.Text = "Çevrildi: " + kaynak.Ad + " → " + hedef.Ad;
-        btnCevir.Enabled = true;
+        try
+        {
+            string ceviri = await servis.CevirAsync(txtKaynak.Text, kaynak.Kod, hedef.Kod);
+            txtSonuc.Text = ceviri;
+            lblDurum.Text = "Çevrildi: " + kaynak.Ad + " → " + hedef.Ad;
+        }
+        catch (CeviriHatasi ex)
+        {
+            lblDurum.Text = "Çeviri yapılamadı";
+            MessageBox.Show(ex.Message, "Çeviri hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+        catch (Exception ex)
+        {
+            lblDurum.Text = "Çeviri yapılamadı";
+            MessageBox.Show("Beklenmeyen bir hata oluştu: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+        finally
+        {
+            btnCevir.Enabled = true;
+        }
     }
 
     private void btnKopyala_Click(object sender, EventArgs e)
