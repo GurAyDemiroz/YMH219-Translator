@@ -22,16 +22,27 @@ API olarak MyMemory seçildi: ücretsiz, kayıt ve API anahtarı gerektirmiyor. 
 
 Çeviri için internet bağlantısı gerekir.
 
+## Proje Yapısı
+
+- `CeviriServisi.cs`: MyMemory'ye istek atan ve cevabı okuyan sınıf (`CevirAsync`)
+- `MyMemoryCevap.cs`: API'den gelen JSON'un C# karşılığı
+- `CeviriHatasi.cs`: kullanıcıya gösterilecek hata mesajını taşıyan istisna sınıfı
+- `CeviriKaydi.cs`: geçmişteki bir çeviri (saat, diller, metin, çeviri)
+- `Dil.cs`: dil adı ve kodu
+- `Form1.cs`: form olayları (çevir, dil değiştir, kopyala, geçmiş)
+
 ## Özellikler
 
-Geliştirme devam ediyor. Föydeki asgari gereksinimler:
+Föydeki asgari gereksinimler:
 
 - [x] Kaynak ve hedef dil seçilip metin girilebilecek
 - [x] API'ye asenkron istek atılacak, çeviri arayüzde görünecek; istek sürerken arayüz donmayacak
 - [x] Ağ ya da servis hatasında anlaşılır bir mesaj gösterilecek, uygulama kapanmayacak
 - [x] Çeviri işlemi ayrı bir servis sınıfında (`CeviriServisi`) olacak
 
-Şu an çalışanlar:
+İsteğe bağlı geliştirmelerden çeviri geçmişi, geçmişi dosyaya kaydetme ve hazır dil listesi yapıldı. Sesli okutma yapılmadı.
+
+Ayrıntılar:
 
 - 9 dil arasında çeviri (Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Rusça, Arapça, Japonca)
 - `↔` düğmesi kaynak ve hedef dili yer değiştirir; çeviri yapılmışsa çeviriyi kaynak kutusuna alır
@@ -48,6 +59,26 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 - Çeviri geçmişi (`CeviriKaydi` sınıfı): başarılı her çeviri saat, diller, metin ve çeviriyle listeye eklenir, en yenisi en üstte
 - Geçmişteki bir satıra çift tıklayınca (ya da seçip Enter'a basınca) diller ve metinler forma geri gelir
 - "TXT olarak kaydet" geçmişi tarih ve dillerle birlikte bir metin dosyasına yazar; "Geçmişi temizle" onay sorup listeyi boşaltır
+
+## Ekran Görüntüleri
+
+Çeviri ve geçmiş listesi:
+
+![Çeviri](ekran-goruntuleri/ceviri.png)
+
+İnternet yokken Çevir'e basınca (sanal makinenin ağ bağlantısı kesilerek denendi). Uygulama kapanmıyor, bağlantı gelince tekrar çevrilebiliyor:
+
+![Çevrimdışı hata](ekran-goruntuleri/cevrimdisi-hata.png)
+
+İnternet bir çeviriden hemen sonra kesilirse önceki bağlantı açık kaldığı için cevap bekleniyor, mesaj 15 saniyelik zaman aşımından sonra geliyor:
+
+![Zaman aşımı](ekran-goruntuleri/zaman-asimi.png)
+
+## Bilinen Sınırlamalar
+
+- MyMemory'nin anahtarsız kullanımında günlük bir çeviri sınırı var. Sınır dolunca uygulama bunu mesajla söylüyor, ertesi gün tekrar çalışıyor.
+- Tek seferde en çok 500 karakter çevrilebiliyor.
+- Geçmiş yalnız uygulama açıkken tutuluyor; kapatmadan önce TXT olarak kaydetmek gerekiyor.
 
 ## Öğrenci
 
